@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Haroon Nadeem Portfolio</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Dancing+Script:wght@700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="busy">
+    <svg xmlns="http://www.w3.org/2000/svg" hidden>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path d="M3 7V5h6l2 2h8v3M3 7v12h15l3-9H6l-3 9" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M5 21c0-9 14-9 14 0" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18" />
+      </symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24">
+        <path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6" />
+      </symbol>
+      <symbol id="i-case" viewBox="0 0 24 24">
+        <rect x="3" y="7" width="18" height="13" rx="2" />
+        <path d="M8 7V4h8v3M8 7v13M16 7v13" />
+      </symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24">
+        <path d="M5 3h10l4 4v14H5zM8 9h5M8 13h8M8 17h8" />
+      </symbol>
+      <symbol id="i-braces" viewBox="0 0 24 24">
+        <path d="M9 4c-4 0 0 7-4 8 4 1 0 8 4 8M15 4c4 0 0 7 4 8-4 1 0 8-4 8" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v6M12 7.5v.1" />
+      </symbol>
+      <symbol id="i-down" viewBox="0 0 24 24">
+        <path d="M12 4v10M7 10l5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="i-branch" viewBox="0 0 24 24">
+        <circle cx="7" cy="5" r="2" />
+        <circle cx="7" cy="19" r="2" />
+        <circle cx="17" cy="7" r="2" />
+        <path d="M7 7v10M17 9c0 5-10 3-10 7" />
+      </symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24">
+        <rect x="4" y="8" width="16" height="12" rx="3" />
+        <path d="M12 8V4M9 13v2M15 13v2M1 13v3M23 13v3" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" /></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM17 5h2v14h-2z" /></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5L9 12l10 7zM5 5h2v14H5z" /></symbol>
+    </svg>
+    <div id="load" role="status" aria-label="Loading">
+      <svg id="sig" viewBox="0 0 800 200" aria-hidden="true">
+        <defs>
+          <clipPath id="wipe-c"><rect id="wipe" x="0" y="-40" width="800" height="280" /></clipPath>
+          <filter id="hb" x="-30%" y="-60%" width="160%" height="220%">
+            <feGaussianBlur stdDeviation="7" />
+          </filter>
+          <filter id="gl" x="-20%" y="-60%" width="140%" height="220%">
+            <feGaussianBlur stdDeviation="7" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <mask id="mk" maskUnits="userSpaceOnUse" x="-100" y="-60" width="1000" height="320">
+            <rect id="band" x="0" y="-40" width="150" height="280" fill="#fff" filter="url(#hb)" />
+          </mask>
+        </defs>
+        <ellipse
+          id="ring"
+          cx="400"
+          cy="100"
+          rx="350"
+          ry="78"
+          fill="none"
+          stroke="#fff"
+          stroke-width="3"
+          filter="url(#hb)"
+        />
+        <g clip-path="url(#wipe-c)">
+          <text class="ink" x="400" y="132" text-anchor="middle">Haroon Nadeem</text>
+        </g>
+        <text class="halo" x="400" y="132" text-anchor="middle" mask="url(#mk)" filter="url(#gl)"
+          >Haroon Nadeem</text
+        >
+      </svg>
+    </div>
+    <canvas id="bg" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+    <div id="top">
+      <span
+        ><svg class="lg" viewBox="0 0 100 100" aria-hidden="true">
+          <rect width="100" height="100" rx="22" fill="#000" />
+          <path
+            d="M36 32L18 50L36 68M64 32L82 50L64 68M56 26L44 74"
+            fill="none"
+            stroke="#fff"
+            stroke-width="8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+        >Portfolio</span
+      ><span id="clock"></span
+      ><span
+        ><button data-m="play" aria-label="Play music">
+          <svg class="i" aria-hidden="true"><use href="#i-play" /></svg></button
+      ></span>
+    </div>
+    <div id="desk">
+      <div id="dock">
+        <button id="app" aria-label="Open portfolio">
+          <span id="logo"
+            ><svg viewBox="0 0 100 100" aria-hidden="true">
+              <rect width="100" height="100" fill="#000" />
+              <path
+                d="M36 32L18 50L36 68M64 32L82 50L64 68M56 26L44 74"
+                fill="none"
+                stroke="#fff"
+                stroke-width="7.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            ><span id="sheen"></span
+          ></span>
+        </button>
+      </div>
+      <div id="player" role="group" aria-label="Lofi music player">
+        <button class="play" data-m="play" aria-label="Play music">
+          <svg class="i" aria-hidden="true"><use href="#i-play" /></svg></button
+        ><button class="skipb" data-m="prev" aria-label="Previous track">
+          <svg class="i" aria-hidden="true"><use href="#i-prev" /></svg>
+        </button>
+        <div id="meta"><b class="track"></b><small>Lofi beats</small></div>
+        <button class="skipb" data-m="next" aria-label="Next track">
+          <svg class="i" aria-hidden="true"><use href="#i-next" /></svg></button
+        ><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span
+        ><input id="vol" type="range" min="0" max="100" value="60" aria-label="Music volume" />
+      </div>
+    </div>
+    <div id="win" class="closed">
+      <header>
+        <div class="dots">
+          <button id="x" aria-label="Close window"><span>×</span></button
+          ><button id="mini" aria-label="Minimize window"><span>−</span></button
+          ><button id="max" aria-label="Maximize window"><span>+</span></button>
+        </div>
+        <h1>
+          <b
+            ><svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="lgb" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#fff" />
+                  <stop offset="1" stop-color="#8fd6ff" />
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" fill="#000" />
+              <path
+                d="M36 32L18 50L36 68M64 32L82 50L64 68M56 26L44 74"
+                fill="none"
+                stroke="#fff"
+                stroke-width="7.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg></b
+          ><span>Haroon Nadeem</span>
+        </h1>
+        <button id="cv" aria-label="Download Curriculum Vitae">
+          <svg class="i" aria-hidden="true"><use href="#i-down" /></svg
+          ><em style="font-style: normal">Download Curriculum Vitae</em>
+        </button>
+      </header>
+      <main>
+        <div id="act">
+          <button data-go="" aria-label="Files" title="Files">
+            <svg class="i" aria-hidden="true"><use href="#i-folder" /></svg></button
+          ><button data-go="projects/lance.md" aria-label="Projects" title="Projects">
+            <svg class="i" aria-hidden="true"><use href="#i-code" /></svg></button
+          ><button data-go="README.md" aria-label="About" title="About">
+            <svg class="i" aria-hidden="true"><use href="#i-user" /></svg></button
+          ><button data-go="links/linkedin.md" aria-label="Links" title="Links">
+            <svg class="i" aria-hidden="true"><use href="#i-globe" /></svg></button
+          ><button data-go="education.md" aria-label="Education" title="Education">
+            <svg class="i" aria-hidden="true"><use href="#i-cap" /></svg></button
+          ><button data-go="experience/luxshare-ict.md" aria-label="Experience" title="Experience">
+            <svg class="i" aria-hidden="true"><use href="#i-case" /></svg>
+          </button>
+        </div>
+        <nav id="nav" aria-label="Files"><p>haroon.dev v1.0.0</p></nav>
+        <section id="editor">
+          <div id="tabs"></div>
+          <div id="code" tabindex="0"></div>
+        </section>
+        <aside id="chat" aria-label="Quick questions">
+          <strong>Quick questions</strong
+          ><span style="color: #999">Pick one for a prepared answer.</span>
+        </aside>
+        <div id="intro"></div>
+        <button id="skip">Skip intro (Esc)</button>
+      </main>
+      <footer>
+        <span class="mu"
+          ><button data-m="play" aria-label="Play music">
+            <svg class="i" aria-hidden="true"><use href="#i-play" /></svg></button
+          ><button data-m="next" aria-label="Next track">
+            <svg class="i" aria-hidden="true"><use href="#i-next" /></svg></button
+          ><span class="track wide"></span></span
+        ><span class="wide"
+          ><svg class="i" aria-hidden="true"><use href="#i-branch" /></svg>main</span
+        ><span class="hide">Last update: 5 Dec 2026</span><span id="name"></span
+        ><span class="sp"></span
+        ><button id="ask" aria-label="Ask about Haroon" title="Ask about Haroon">
+          <svg class="i" aria-hidden="true"><use href="#i-bot" /></svg></button
+        ><span id="pos" class="wide">Ln 1, Col 1</span><span id="lang">Markdown</span
+        ><span class="hide">UTF-8</span><span class="hide">Spaces: 2</span
+        ><button id="snow" aria-pressed="true">Snow on</button>
+      </footer>
+    </div>
+    <script src="js/main.js"></script>
+  </body>
+</html>
