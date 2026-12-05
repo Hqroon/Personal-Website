@@ -15,7 +15,8 @@ Opening `index.html` directly in a browser also works. Live Server reloads the p
 - `index.html`: page structure
 - `css/style.css`: all styling
 - `js/main.js`: file contents, the window, the wallpaper, snow, music and click sounds
-- `assets/Haroon-Nadeem-CV.pdf`: the CV the download button serves
+
+The "Download Curriculum Vitae" button is paused for now and only shows a "CV coming soon" message.
 
 To change the text in the "files", edit the `F` object near the top of `js/main.js`.
 Fonts load from Google Fonts, so you need an internet connection for them.

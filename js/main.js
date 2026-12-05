@@ -62,9 +62,7 @@ https://github.com/Hqroon`,
 - Duke University and Duke Kunshan University (2025 - 2029)
 
 ## Also
-- Core member, DKU AI Club
-
-// Use "Download Curriculum Vitae" above for the PDF.`,
+- Core member, DKU AI Club`,
   "education.md": `# Education
 
 ## Duke University
@@ -309,16 +307,6 @@ QA.forEach(([q, a, f]) => {
 });
 $("chat").append(ans);
 $("ask").onclick = () => $("chat").classList.toggle("open");
-// CV download: the hosted artifact's save prompt, or a normal link when self-hosted
-const CV_URL = "assets/Haroon-Nadeem-CV.pdf",
-  pdf = () => fetch(CV_URL).then((r) => r.blob());
-let saver;
-const ready = window.claude?.use
-  ? window.claude
-      .use("downloads")
-      .then((d) => (saver = d))
-      .catch(() => null)
-  : null;
 function toast(t) {
   $("toast")?.remove();
   const d = el("div", "", t);
@@ -327,28 +315,8 @@ function toast(t) {
   document.body.append(d);
   setTimeout(() => d.remove(), 3500);
 }
-$("cv").onclick = async () => {
-  const filename = "Haroon-Nadeem-CV.pdf";
-  try {
-    if (ready) {
-      await ready;
-      if (!saver) {
-        toast("Downloads are not available in this view.");
-        return;
-      }
-      await saver.save({ filename, data: await pdf() });
-    } else {
-      const a = el("a");
-      a.href = CV_URL;
-      a.download = filename;
-      document.body.append(a);
-      a.click();
-      a.remove();
-    }
-  } catch (e) {
-    toast("The CV was not saved. Try the button again.");
-  }
-};
+// CV download is paused for now: the button stays but nothing downloads
+$("cv").onclick = () => toast("CV coming soon.");
 // intro: four files typed at once
 let anim,
   finished = false,
