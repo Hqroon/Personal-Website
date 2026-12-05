@@ -6,7 +6,7 @@
     <title>Haroon Nadeem Portfolio</title>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Dancing+Script:wght@700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap"
     />
     <link rel="stylesheet" href="css/style.css" />
   </head>
@@ -61,42 +61,7 @@
       <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5L9 12l10 7zM5 5h2v14H5z" /></symbol>
     </svg>
     <div id="load" role="status" aria-label="Loading">
-      <svg id="sig" viewBox="0 0 800 200" aria-hidden="true">
-        <defs>
-          <clipPath id="wipe-c"><rect id="wipe" x="0" y="-40" width="800" height="280" /></clipPath>
-          <filter id="hb" x="-30%" y="-60%" width="160%" height="220%">
-            <feGaussianBlur stdDeviation="7" />
-          </filter>
-          <filter id="gl" x="-20%" y="-60%" width="140%" height="220%">
-            <feGaussianBlur stdDeviation="7" result="b" />
-            <feMerge>
-              <feMergeNode in="b" />
-              <feMergeNode in="b" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <mask id="mk" maskUnits="userSpaceOnUse" x="-100" y="-60" width="1000" height="320">
-            <rect id="band" x="0" y="-40" width="150" height="280" fill="#fff" filter="url(#hb)" />
-          </mask>
-        </defs>
-        <ellipse
-          id="ring"
-          cx="400"
-          cy="100"
-          rx="350"
-          ry="78"
-          fill="none"
-          stroke="#fff"
-          stroke-width="3"
-          filter="url(#hb)"
-        />
-        <g clip-path="url(#wipe-c)">
-          <text class="ink" x="400" y="132" text-anchor="middle">Haroon Nadeem</text>
-        </g>
-        <text class="halo" x="400" y="132" text-anchor="middle" mask="url(#mk)" filter="url(#gl)"
-          >Haroon Nadeem</text
-        >
-      </svg>
+      <div class="loader" aria-hidden="true"></div>
     </div>
     <canvas id="bg" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
     <div id="top">

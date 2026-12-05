@@ -1129,6 +1129,61 @@ $("vol").oninput = () => {
 };
 ui();
 
+// draggable music bar: drag from anywhere except its buttons and slider
+{
+  const p = $("player"),
+    KEY = "playerPos",
+    pad = 8;
+  let dx = 0,
+    dy = 0,
+    dragId = null;
+
+  const place = (x, y) => {
+    const maxX = innerWidth - p.offsetWidth - pad,
+      maxY = innerHeight - p.offsetHeight - pad;
+    p.style.left = Math.max(pad, Math.min(maxX, x)) + "px";
+    p.style.top = Math.max(pad, Math.min(maxY, y)) + "px";
+    p.style.bottom = "auto";
+  };
+
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s) place(s.x, s.y);
+  } catch (e) {}
+
+  p.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || e.target.closest("button,input")) return;
+    const r = p.getBoundingClientRect();
+    dx = e.clientX - r.left;
+    dy = e.clientY - r.top;
+    dragId = e.pointerId;
+    p.setPointerCapture(dragId);
+    p.classList.add("dragging");
+  });
+
+  p.addEventListener("pointermove", (e) => {
+    if (e.pointerId === dragId) place(e.clientX - dx, e.clientY - dy);
+  });
+
+  const drop = (e) => {
+    if (e.pointerId !== dragId) return;
+    dragId = null;
+    p.classList.remove("dragging");
+    if (p.style.top) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ x: p.offsetLeft, y: p.offsetTop }));
+      } catch (err) {}
+    }
+  };
+  p.addEventListener("pointerup", drop);
+  p.addEventListener("pointercancel", drop);
+
+  // keep it on screen when the window shrinks
+  addEventListener("resize", () => {
+    if (p.style.top) place(p.offsetLeft, p.offsetTop);
+  });
+}
+
 // click sound: a short synthesised pop on every button
 let cx;
 function pop() {
@@ -1182,11 +1237,12 @@ if (start) {
   done();
   openApp(true);
 } else {
-  const go = () => {
-    if (loaded || $("load").classList.contains("go")) return;
-    $("load").classList.add("go");
-    loadT = setTimeout(endLoad, calm ? 200 : 3300);
-  };
-  document.fonts?.load('700 118px "Dancing Script"').then(go, go);
-  setTimeout(go, 900);
+  // show the spinner until the page has loaded, for at least 1.5 seconds
+  const minTime = new Promise((res) => setTimeout(res, calm ? 200 : 1500)),
+    pageLoaded =
+      document.readyState === "complete"
+        ? Promise.resolve()
+        : new Promise((res) => addEventListener("load", res, { once: true }));
+  Promise.all([minTime, pageLoaded]).then(endLoad);
+  loadT = setTimeout(endLoad, 6000); // fallback if something never finishes loading
 }
