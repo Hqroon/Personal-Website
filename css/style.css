@@ -1155,13 +1155,14 @@ footer button:hover {
   color: #6b5a2a;
 }
 .dico-music {
-  background: #000;
-  color: #1ed760;
+  background: linear-gradient(160deg, #ff6b8b, #e3264a 60%, #b8123a);
+  color: #fff;
 }
 .dico-music svg {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   fill: currentColor;
+  margin: 2px 2px 0 0;
 }
 .dico-notes svg {
   fill: currentColor;
@@ -1244,7 +1245,7 @@ footer button:hover {
 /* notes (about me) */
 .notes {
   width: min(680px, calc(100vw - 16px));
-  height: min(480px, calc(100vh - 110px));
+  height: min(480px, calc(100vh - 150px));
   background: #fffdf6;
   color: #2b2b2b;
 }
@@ -1330,9 +1331,9 @@ footer button:hover {
 
 /* music */
 .music {
-  width: min(340px, calc(100vw - 16px));
-  max-height: calc(100vh - 110px);
-  background: linear-gradient(#1c2a24, #121212 55%);
+  width: min(300px, calc(100vw - 16px));
+  max-height: calc(100vh - 150px);
+  background: linear-gradient(#2a1c22, #121212 55%);
   color: #fff;
 }
 .music .bar-title {
@@ -1352,7 +1353,7 @@ footer button:hover {
   border-radius: 10px;
   background:
     radial-gradient(circle at 30% 25%, #7fd8ff88, transparent 55%),
-    radial-gradient(circle at 75% 80%, #1ed76077, transparent 55%),
+    radial-gradient(circle at 75% 80%, #ff6b8b77, transparent 55%),
     linear-gradient(135deg, #2a3557, #121826);
   box-shadow: 0 12px 30px #0008;
 }
@@ -1430,7 +1431,7 @@ footer button:hover {
   font-size: 12px;
 }
 #tracks li.on button {
-  color: #1ed760;
+  color: #ff6b8b;
 }
 @media (prefers-reduced-motion: reduce) {
   .appwin,

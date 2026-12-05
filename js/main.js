@@ -1242,7 +1242,7 @@ try {
 // floating app windows (About me, Music): open from the dock, drag by the title bar
 {
   let topZ = 5;
-  const offsets = { aboutWin: [-70, -30], musicWin: [90, 10] };
+  const offsets = { aboutWin: [-190, -10], musicWin: [360, 0] };
   const dockBtn = (w) => document.querySelector(`[data-open="${w.id}"]`);
 
   const keepOnScreen = (w, x, y) => {
