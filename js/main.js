@@ -1093,6 +1093,7 @@ function ui() {
     b.setAttribute("aria-label", on ? "Pause music" : "Play music");
   });
   document.body.classList.toggle("playing", on);
+  document.querySelectorAll("#tracks li").forEach((li, i) => li.classList.toggle("on", i === ti));
 }
 function act(m) {
   if (m === "play") {
@@ -1111,9 +1112,14 @@ function act(m) {
   }
   ui();
 }
+let skipPlay = false; // set when the first press only unlocks autoplayed sound
 document.querySelectorAll("[data-m]").forEach(
   (b) =>
     (b.onclick = () => {
+      if (skipPlay && b.dataset.m === "play") {
+        skipPlay = false;
+        return;
+      }
       try {
         act(b.dataset.m);
       } catch (e) {
@@ -1127,7 +1133,56 @@ $("vol").oninput = () => {
   level();
   $("vol").style.setProperty("--v", $("vol").value + "%");
 };
+
+// track list in the Music app: click a track to play it
+TR.forEach((T, i) => {
+  const li = el("li"),
+    b = el("button");
+  b.append(el("span", "num", i + 1), el("span", "", T.n), el("span", "bpm", T.bpm + " bpm"));
+  b.onclick = () => {
+    skipPlay = false;
+    ti = i;
+    on = true;
+    try {
+      startMusic();
+    } catch (e) {
+      on = false;
+      toast("Music could not start in this browser.");
+    }
+    ui();
+  };
+  li.append(b);
+  $("tracks").append(li);
+});
 ui();
+
+// autoplay: music is on from the start. Browsers keep sound blocked until the
+// visitor first clicks or presses a key, so that first interaction unlocks it.
+try {
+  on = true;
+  startMusic();
+  ui();
+  const events = ["pointerdown", "keydown"],
+    cleanup = () => events.forEach((t) => removeEventListener(t, unlock, true)),
+    unlock = (e) => {
+      if (!on || ac.state === "running") return cleanup();
+      if (e.key === "Escape") return; // browsers do not let Escape unlock sound
+      ac.resume().then(() => {
+        if (ac.state === "running") cleanup();
+      });
+      const pressesPlay =
+        e.target.closest?.("[data-m=play]") &&
+        (e.type === "pointerdown" || e.key === "Enter" || e.key === " ");
+      if (pressesPlay) {
+        skipPlay = true; // this press started the sound, so it should not also pause it
+        setTimeout(() => (skipPlay = false), 1000);
+      }
+    };
+  events.forEach((t) => addEventListener(t, unlock, true));
+} catch (e) {
+  on = false;
+  ui();
+}
 
 // draggable music bar: drag from anywhere except its buttons and slider
 {
@@ -1184,35 +1239,149 @@ ui();
   });
 }
 
-// click sound: a short synthesised pop on every button
-let cx;
+// floating app windows (About me, Music): open from the dock, drag by the title bar
+{
+  let topZ = 5;
+  const offsets = { aboutWin: [-70, -30], musicWin: [90, 10] };
+  const dockBtn = (w) => document.querySelector(`[data-open="${w.id}"]`);
+
+  const keepOnScreen = (w, x, y) => {
+    const pad = 8;
+    w.style.left = Math.max(pad, Math.min(innerWidth - w.offsetWidth - pad, x)) + "px";
+    w.style.top = Math.max(pad + 30, Math.min(innerHeight - w.offsetHeight - pad, y)) + "px";
+  };
+  const front = (w) => (w.style.zIndex = ++topZ);
+
+  function openWin(w) {
+    const wasClosing = w.classList.contains("closing");
+    w.classList.remove("closing");
+    if (!w.hidden) {
+      // already open (or reopened mid-close): just bring it forward
+      if (wasClosing) dockBtn(w)?.classList.add("running");
+      return front(w);
+    }
+    w.hidden = false;
+    if (!w.style.left) {
+      // first open: roughly centred, each app slightly offset so they don't stack exactly
+      const [ox, oy] = offsets[w.id] || [0, 0];
+      keepOnScreen(
+        w,
+        (innerWidth - w.offsetWidth) / 2 + ox,
+        (innerHeight - w.offsetHeight) / 2 + oy - 30,
+      );
+    }
+    front(w);
+    dockBtn(w)?.classList.add("running");
+    w.querySelector("[data-close]").focus({ preventScroll: true });
+  }
+
+  function closeWin(w) {
+    if (w.hidden || w.classList.contains("closing")) return;
+    dockBtn(w)?.classList.remove("running");
+    if (calm) {
+      w.hidden = true;
+      return;
+    }
+    w.classList.add("closing");
+    const done = (e) => {
+      if (e.target !== w) return; // ignore animations of things inside the window
+      w.removeEventListener("animationend", done);
+      if (w.classList.contains("closing")) {
+        w.hidden = true;
+        w.classList.remove("closing");
+      }
+    };
+    w.addEventListener("animationend", done);
+  }
+
+  document.querySelectorAll("[data-open]").forEach((b) => {
+    b.onclick = () => openWin($(b.dataset.open));
+  });
+
+  document.querySelectorAll(".appwin").forEach((w) => {
+    w.querySelector("[data-close]").onclick = () => closeWin(w);
+    w.addEventListener("pointerdown", () => front(w));
+
+    // drag by the title bar
+    const bar = w.querySelector(".bar");
+    let dx = 0,
+      dy = 0,
+      id = null;
+    bar.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || e.target.closest("button")) return;
+      dx = e.clientX - w.offsetLeft;
+      dy = e.clientY - w.offsetTop;
+      id = e.pointerId;
+      bar.setPointerCapture(id);
+      w.classList.add("dragging");
+    });
+    bar.addEventListener("pointermove", (e) => {
+      if (e.pointerId === id) keepOnScreen(w, e.clientX - dx, e.clientY - dy);
+    });
+    const drop = (e) => {
+      if (e.pointerId !== id) return;
+      id = null;
+      w.classList.remove("dragging");
+    };
+    bar.addEventListener("pointerup", drop);
+    bar.addEventListener("pointercancel", drop);
+  });
+
+  // Escape closes the front-most app window (when the code window isn't open)
+  addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || isOpen || !loaded) return;
+    const open = [...document.querySelectorAll(".appwin:not([hidden])")];
+    if (open.length) closeWin(open.sort((a, b) => b.style.zIndex - a.style.zIndex)[0]);
+  });
+
+  addEventListener("resize", () => {
+    document
+      .querySelectorAll(".appwin:not([hidden])")
+      .forEach((w) => keepOnScreen(w, w.offsetLeft, w.offsetTop));
+  });
+}
+
+// click sound: a short, crisp mechanical "click" on every button
+let cx, clickNoise;
 function pop() {
   try {
     cx ??= new (window.AudioContext || window.webkitAudioContext)();
     cx.resume();
     const t = cx.currentTime,
-      o = cx.createOscillator(),
-      v = cx.createGain(),
-      o2 = cx.createOscillator(),
-      v2 = cx.createGain();
-    o.type = "sine";
-    o.frequency.setValueAtTime(1400, t);
-    o.frequency.exponentialRampToValueAtTime(420, t + 0.06);
+      pitch = 0.94 + Math.random() * 0.12; // tiny variation so repeated clicks feel natural
+
+    // a very short burst of noise that dies away fast: the "tick"
+    if (!clickNoise) {
+      const len = Math.floor(cx.sampleRate * 0.03);
+      clickNoise = cx.createBuffer(1, len, cx.sampleRate);
+      const d = clickNoise.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.12));
+    }
+    const n = cx.createBufferSource(),
+      band = cx.createBiquadFilter(),
+      nv = cx.createGain();
+    n.buffer = clickNoise;
+    band.type = "bandpass";
+    band.frequency.value = 3800 * pitch;
+    band.Q.value = 1.2;
+    nv.gain.value = 0.55;
+    n.connect(band);
+    band.connect(nv);
+    nv.connect(cx.destination);
+    n.start(t);
+
+    // a quick low knock underneath: the "body" of the click
+    const o = cx.createOscillator(),
+      v = cx.createGain();
+    o.type = "triangle";
+    o.frequency.value = 520 * pitch;
     v.gain.setValueAtTime(0.0001, t);
-    v.gain.exponentialRampToValueAtTime(0.22, t + 0.004);
-    v.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    v.gain.exponentialRampToValueAtTime(0.12, t + 0.002);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
     o.connect(v);
     v.connect(cx.destination);
     o.start(t);
-    o.stop(t + 0.1);
-    o2.type = "triangle";
-    o2.frequency.value = 2600;
-    v2.gain.setValueAtTime(0.06, t);
-    v2.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
-    o2.connect(v2);
-    v2.connect(cx.destination);
-    o2.start(t);
-    o2.stop(t + 0.03);
+    o.stop(t + 0.04);
   } catch (e) {}
 }
 document.addEventListener(

@@ -1130,3 +1130,311 @@ footer button:hover {
     transition: none !important;
   }
 }
+
+/* ---------- extra dock apps ---------- */
+.dapp {
+  position: relative;
+  display: block;
+  border-radius: 15px;
+}
+.dico {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px #0008;
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.dico svg {
+  width: 30px;
+  height: 30px;
+}
+.dico-notes {
+  background: linear-gradient(#ffe27a 0 22%, #fdfaf0 22%);
+  color: #6b5a2a;
+}
+.dico-music {
+  background: #000;
+  color: #1ed760;
+}
+.dico-music svg {
+  width: 36px;
+  height: 36px;
+  fill: currentColor;
+}
+.dico-notes svg {
+  fill: currentColor;
+  margin-top: 8px;
+}
+.dapp:hover .dico {
+  transform: translateY(-8px) scale(1.15);
+}
+/* small dot under an app whose window is open */
+.dapp.running::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* ---------- floating app windows ---------- */
+.appwin {
+  position: fixed;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 30px 80px #000a,
+    0 0 0 1px #ffffff1c;
+  animation: winIn 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.appwin.closing {
+  animation: winOut 0.2s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes winIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(14px);
+  }
+}
+@keyframes winOut {
+  to {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+}
+.appwin .bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  flex: none;
+  padding: 0 14px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.appwin.dragging .bar {
+  cursor: grabbing;
+}
+.appwin .bar .dots {
+  position: relative;
+  z-index: 1;
+}
+.appwin .bar-title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* notes (about me) */
+.notes {
+  width: min(680px, calc(100vw - 16px));
+  height: min(480px, calc(100vh - 110px));
+  background: #fffdf6;
+  color: #2b2b2b;
+}
+.notes .bar {
+  background: #f1ede1;
+  border-bottom: 1px solid #e2dccb;
+}
+.notes .bar-title {
+  color: #6b6455;
+}
+.notes-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.notes-list {
+  width: 190px;
+  flex: none;
+  padding: 10px;
+  background: #f6f2e6;
+  border-right: 1px solid #e2dccb;
+}
+.note-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 11px;
+  border-radius: 8px;
+}
+.note-item.on {
+  background: #ffe27a;
+}
+.note-item b {
+  font-size: 14px;
+}
+.note-item small {
+  font-size: 12px;
+  color: #6b6455;
+}
+.note-page {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 28px 28px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.note-date {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: #9a937f;
+  margin-bottom: 16px;
+}
+.note-page img {
+  float: right;
+  width: 132px;
+  height: 132px;
+  margin: 4px 0 12px 18px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 6px 18px #0003;
+}
+.note-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.note-page p + p {
+  margin-top: 12px;
+}
+@media (max-width: 560px) {
+  .notes-list {
+    display: none;
+  }
+  .note-page {
+    padding: 14px 18px 22px;
+  }
+  .note-page img {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+/* music */
+.music {
+  width: min(340px, calc(100vw - 16px));
+  max-height: calc(100vh - 110px);
+  background: linear-gradient(#1c2a24, #121212 55%);
+  color: #fff;
+}
+.music .bar-title {
+  color: #b3b3b3;
+}
+.music-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 20px 18px;
+}
+.art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 30% 25%, #7fd8ff88, transparent 55%),
+    radial-gradient(circle at 75% 80%, #1ed76077, transparent 55%),
+    linear-gradient(135deg, #2a3557, #121826);
+  box-shadow: 0 12px 30px #0008;
+}
+.art .eq {
+  display: flex;
+  height: 60px;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.art .eq i {
+  width: 9px;
+  height: 12px;
+  border-radius: 5px;
+  background: #fff;
+}
+.playing .art .eq i {
+  animation-name: eqBig;
+}
+@keyframes eqBig {
+  to {
+    height: 56px;
+  }
+}
+.now {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 16px 0 10px;
+}
+.now b {
+  font-size: 18px;
+}
+.now small {
+  color: #b3b3b3;
+  font-size: 13px;
+}
+.ctrls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.ctrls svg {
+  fill: currentColor;
+}
+#tracks {
+  list-style: none;
+  border-top: 1px solid #ffffff1a;
+  padding-top: 8px;
+}
+#tracks button {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  text-align: left;
+  font-size: 14px;
+  color: #ddd;
+}
+#tracks button:hover {
+  background: #ffffff14;
+}
+#tracks .num {
+  width: 16px;
+  color: #888;
+  font-variant-numeric: tabular-nums;
+}
+#tracks .bpm {
+  margin-left: auto;
+  color: #888;
+  font-size: 12px;
+}
+#tracks li.on button {
+  color: #1ed760;
+}
+@media (prefers-reduced-motion: reduce) {
+  .appwin,
+  .appwin.closing {
+    animation-duration: 0.01s;
+  }
+}
