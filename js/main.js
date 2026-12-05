@@ -1252,7 +1252,59 @@ try {
   };
   const front = (w) => (w.style.zIndex = ++topZ);
 
+  // transform that shrinks the window into its dock icon
+  const intoDock = (w) => {
+    const d = dockBtn(w).getBoundingClientRect(),
+      r = w.getBoundingClientRect();
+    const x = d.left + d.width / 2 - (r.left + r.width / 2),
+      y = d.top + d.height / 2 - (r.top + r.height / 2);
+    return `translate(${x}px, ${y}px) scale(0.08)`;
+  };
+
+  // minus button: shrink into the dock icon; the icon keeps its "open" dot
+  function minimizeWin(w) {
+    if (w.hidden || w.classList.contains("closing") || w.dataset.min) return;
+    w.dataset.min = "1";
+    w.anim?.cancel();
+    if (calm) {
+      w.hidden = true;
+      return;
+    }
+    w.style.pointerEvents = "none";
+    w.anim = w.animate(
+      [
+        { transform: "none", opacity: 1 },
+        { transform: intoDock(w), opacity: 0 },
+      ],
+      { duration: 380, easing: "cubic-bezier(.5,0,.75,0)" },
+    );
+    w.anim.onfinish = () => {
+      w.style.pointerEvents = "";
+      w.hidden = true;
+    };
+  }
+
+  // dock click on a minimized window: grow it back out of the icon
+  function restoreWin(w) {
+    delete w.dataset.min;
+    w.anim?.cancel();
+    w.style.pointerEvents = "";
+    w.style.animation = "none"; // skip the normal open animation
+    w.hidden = false;
+    front(w);
+    if (!calm) {
+      w.anim = w.animate(
+        [
+          { transform: intoDock(w), opacity: 0 },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: 380, easing: "cubic-bezier(.2,.8,.3,1)" },
+      );
+    }
+  }
+
   function openWin(w) {
+    if (w.dataset.min) return restoreWin(w);
     const wasClosing = w.classList.contains("closing");
     w.classList.remove("closing");
     if (!w.hidden) {
@@ -1278,6 +1330,7 @@ try {
   function closeWin(w) {
     if (w.hidden || w.classList.contains("closing")) return;
     dockBtn(w)?.classList.remove("running");
+    w.style.animation = ""; // let the CSS close animation run (restore sets this to none)
     if (calm) {
       w.hidden = true;
       return;
@@ -1300,6 +1353,7 @@ try {
 
   document.querySelectorAll(".appwin").forEach((w) => {
     w.querySelector("[data-close]").onclick = () => closeWin(w);
+    w.querySelector("[data-min]").onclick = () => minimizeWin(w);
     w.addEventListener("pointerdown", () => front(w));
 
     // drag by the title bar
