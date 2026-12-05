@@ -186,7 +186,9 @@ svg.i {
   border-radius: inherit;
 }
 #logo::before,
-#logo::after {
+.dico::before,
+#logo::after,
+.dico::after {
   content: "";
   position: absolute;
   inset: -2px;
@@ -207,7 +209,8 @@ svg.i {
   mask-composite: exclude;
   animation: orbit 4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
-#logo::after {
+#logo::after,
+.dico::after {
   inset: -5px;
   border-radius: 20px;
   padding: 5px;
@@ -236,13 +239,15 @@ svg.i {
     opacity: 0;
   }
 }
-#sheen {
+#sheen,
+.sheen {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   overflow: hidden;
 }
-#sheen::before {
+#sheen::before,
+.sheen::before {
   content: "";
   position: absolute;
   inset: -60%;
@@ -1138,6 +1143,7 @@ footer button:hover {
   border-radius: 15px;
 }
 .dico {
+  position: relative;
   display: grid;
   place-items: center;
   width: 58px;
